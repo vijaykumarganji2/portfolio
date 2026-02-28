@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijay Kumar Ganjikunta | SDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --card-bg: rgba(22, 27, 34, 0.7);
+            --text-header: #ffffff;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-glow: rgba(88, 166, 255, 0.15);
+            --border: #30363d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg);
+            /* Subtle background glow effect */
+            background-image: 
+                radial-gradient(circle at 0% 0%, var(--accent-glow) 0%, transparent 25%),
+                radial-gradient(circle at 100% 100%, var(--accent-glow) 0%, transparent 25%);
+            line-height: 1.6;
+            display: flex;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 320px;
+            height: 100vh;
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border);
+            padding: 60px 40px;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .profile-box h1 { font-size: 1.3rem; font-weight: 700; color: var(--text-header); margin-bottom: 5px; }
+        .profile-box p { font-size: 0.85rem; color: var(--accent); font-weight: 500; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 1px; }
+
+        nav ul { list-style: none; }
+        nav li { margin-bottom: 20px; }
+        nav a { 
+            text-decoration: none; 
+            color: var(--text-muted); 
+            font-size: 0.9rem; 
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        nav a:hover { color: var(--accent); transform: translateX(5px); }
+        nav a::before { content: '//'; margin-right: 10px; color: var(--accent); opacity: 0.5; }
+
+        /* Main Content Styling */
+        .content {
+            margin-left: 320px;
+            padding: 80px 10%;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        section { margin-bottom: 100px; }
+        
+        h2 { 
+            font-size: 0.8rem; 
+            font-weight: 700; 
+            margin-bottom: 40px; 
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+        h2::after { content: ''; height: 1px; flex-grow: 1; background: var(--border); margin-left: 20px; }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+        .glass-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transform: translateY(-5px);
+        }
+
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+        .item-title { font-weight: 600; font-size: 1.15rem; color: var(--text-header); }
+        .item-org { color: var(--accent); font-weight: 600; font-size: 1rem; }
+        .item-date { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* Skills Layout */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .skill-cat { font-weight: 600; font-size: 0.75rem; margin-bottom: 15px; text-transform: uppercase; color: var(--accent); }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill { 
+            font-size: 0.8rem; 
+            padding: 6px 14px; 
+            background: rgba(88, 166, 255, 0.05); 
+            border-radius: 6px; 
+            color: var(--text-main); 
+            border: 1px solid rgba(88, 166, 255, 0.2); 
+            transition: 0.3s;
+        }
+        .skill:hover { background: var(--accent); color: #fff; }
+
+        .honor-row { 
+            background: rgba(255,255,255,0.02);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex; 
+            font-size: 0.95rem; 
+            border-left: 3px solid var(--accent);
+        }
+        .honor-rank { font-weight: 700; color: var(--accent); width: 110px; }
+
+        @media (max-width: 850px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; padding: 40px 20px; border-right: none; }
+            .content { margin-left: 0; padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <img src="resources/photo.png" alt="Vijay Kumar G." class="profile-img">
+        <div class="profile-box">
+            <h1>Vijay Kumar G.</h1>
+            <p>SDE-I @ Amazon</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#honors">Honors</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <section id="about" class="reveal">
+            <h2>About</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                I am a Software Development Engineer at <b>Amazon</b> and a <b>Dual Degree (B.Tech + M.Tech)</b> graduate from <b>IIT Kharagpur</b>.
+            </p>
+            <p style="margin-bottom: 20px;">
+                As a developer, I own the end-to-end software lifecycle. My focus is on building and maintaining high-scale services, covering everything from core logic to comprehensive testing and AWS cloud management.
+            </p>
+            <p>
+                My technical interests lie in <b>Systems Engineering</b> and <b>Artificial Intelligence</b>, specifically leveraging <b>ML, DL, and RL</b> to solve complex architectural challenges.
+            </p>
+        </section>
+
+        <section id="experience">
+            <h2 class="reveal">Experience</h2>
+            <div class="glass-card reveal">
+                <div class="item-header">
+                    <span class="item-title">Software Development Engineer</span>
+                    <span class="item-date">2025 – Present</span>
+                </div>
+                <div class="item-org">Amazon</div>
+                <p style="margin-top: 10px; color: var(--text-main);">
+                    Own the design and development of high-scale services, maintaining full-cycle responsibility from architectural design in <b>Java</b> to production-scale deployment on <b>AWS (ECS, EC2, CloudWatch)</b>.
+                </p>
+                <p style="margin-top: 12px; padding-left: 15px; border-left: 2px solid var(--accent); color: #afbac4; font-style: italic;">
+                    Driving engineering velocity by leveraging AI-driven development workflows to automate routine tasks and optimize the end-to-end software delivery cycle.
+                </p>
+            </div>
+
+            <div class="glass-card reveal">
+                <div class="item-header">
+                    <span class="item-title">SDE Intern</span>
+                    <span class="item-date">May – July 2024</span>
+                </div>
+                <div class="item-org">Amazon</div>
+                <p style="margin-top: 10px;">
+                    Developed desktop image processing tools using <b>C++</b> and <b>Qt</b>. Optimized application performance and integrated manipulation features via ImageMagick.
+                </p>
+            </div>
+        </section>
+
+        <section id="skills" class="reveal">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="glass-card">
+                    <p class="skill-cat">Languages</p>
+                    <div class="skills-list">
+                        <span class="skill">Java</span> <span class="skill">Python</span> <span class="skill">C/C++</span> <span class="skill">SQL</span> <span class="skill">Verilog</span>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <p class="skill-cat">AI / ML Toolkit</p>
+                    <div class="skills-list">
+                        <span class="skill">ML</span> <span class="skill">DL</span> <span class="skill">RL</span> <span class="skill">NLP</span> <span class="skill">PyTorch</span>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <p class="skill-cat">Systems & Cloud</p>
+                    <div class="skills-list">
+                        <span class="skill">AWS</span> <span class="skill">CI/CD</span> <span class="skill">Docker</span> <span class="skill">Unit/Integ Testing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="reveal">
+            <h2>Education</h2>
+            <div class="glass-card">
+                <div class="item-header">
+                    <span class="item-title">IIT Kharagpur</span>
+                    <span class="item-date">2020 – 2025</span>
+                </div>
+                <div class="item-org">Dual Degree (B.Tech + M.Tech) in Computer Science and Engineering</div>
+                <p style="margin-top: 10px;">Focus on Systems and Artificial Intelligence. <b>GPA: 8.85/10</b></p>
+            </div>
+        </section>
+
+        <section id="honors" class="reveal">
+            <h2>Honors</h2>
+            <div class="honor-row"><span class="honor-rank">AIR 1209</span> <span>JEE Advanced (CRL)</span></div>
+            <div class="honor-row"><span class="honor-rank">AIR 1237</span> <span>JEE Main (B.E. / B.Tech)</span></div>
+            <div class="honor-row"><span class="honor-rank">Rank 52</span> <span>AP EAMCET (State Rank)</span></div>
+        </section>
+
+        <section id="contact" class="reveal">
+            <h2>Connect</h2>
+            <p>Connect on <a href="https://www.linkedin.com/in/vijay-kumar-ganjikunta-950976231/" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 600;">LinkedIn</a> </p>
+        </section>
+    </main>
+
+    <script>
+        // Initialize ScrollReveal for cool scroll effects
+        ScrollReveal().reveal('.reveal', {
+            delay: 200,
+            distance: '50px',
+            duration: 800,
+            easing: 'ease-in-out',
+            origin: 'bottom',
+            interval: 100
+        });
+    </script>
+</body>
+</html>
